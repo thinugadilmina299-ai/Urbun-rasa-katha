@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban රස කතා by Sirimali Grand Meridian | Narammala</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Playfair Display, Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0f0f0f',
+              card: '#181818',
+              elevated: '#222222',
+              orange: '#e65c00',
+              amber: '#ff7e29',
+              gold: '#d4a359',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Sinhala', 'sans-serif'],
+            display: ['Playfair Display', 'Noto Sans Sinhala', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: #f5f5f5;
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+    }
+    /* Custom scrollbar for dark theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121212;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e65c00;
+    }
+    /* Hide scrollbar on horizontal category strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-neutral-100 antialiased selection:bg-brand-orange selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-3 rounded-xl border border-brand-amber/40 bg-brand-card px-5 py-3 text-sm font-medium text-white shadow-2xl shadow-black/80 transition-all duration-300">
+    <i class="fa-solid fa-circle-check text-brand-amber"></i>
+    <span id="toast-message">Added to order</span>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-brand-dark/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-orange to-brand-amber text-white shadow-lg shadow-brand-orange/20">
+          <i class="fa-solid fa-utensils text-lg"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display text-lg font-bold tracking-wide text-white group-hover:text-brand-amber transition-colors">
+            Urban <span class="text-brand-amber">රස කතා</span>
+          </span>
+          <span class="block text-[10px] uppercase tracking-widest text-neutral-400">by Sirimali Grand Meridian</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-neutral-300">
+        <a href="#home" class="hover:text-brand-amber transition-colors">Home</a>
+        <a href="#story" class="hover:text-brand-amber transition-colors">Our Story</a>
+        <a href="#menu" class="hover:text-brand-amber transition-colors">Menu</a>
+        <a href="#specials" class="hover:text-brand-amber transition-colors">Specials</a>
+        <a href="#reviews" class="hover:text-brand-amber transition-colors">Reviews</a>
+        <a href="#contact" class="hover:text-brand-amber transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="tel:0741500110" class="hidden md:inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-neutral-200 hover:border-brand-amber/60 hover:text-white transition-all">
+          <i class="fa-solid fa-phone text-brand-amber"></i>
+          <span>074 150 0110</span>
+        </a>
+        <button onclick="openCart()" class="relative inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-orange to-brand-amber px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-brand-orange/25 hover:brightness-110 active:scale-95 transition-all">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="hidden sm:inline">Order Online</span>
+          <span id="cart-badge" class="ml-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-black/30 px-1.5 text-[11px] font-bold">0</span>
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="inline-flex lg:hidden items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2.5 text-neutral-200 hover:text-white" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-brand-card px-4 py-4 lg:hidden">
+      <div class="flex flex-col space-y-2 text-sm font-medium text-neutral-200">
+        <a href="#home" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-brand-amber">Home</a>
+        <a href="#story" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-brand-amber">Our Story</a>
+        <a href="#menu" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-brand-amber">Menu</a>
+        <a href="#specials" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-brand-amber">Specials</a>
+        <a href="#reviews" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-brand-amber">Reviews</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-brand-amber">Contact</a>
+        <a href="tel:0741500110" class="flex items-center gap-2 rounded-lg bg-brand-orange/20 px-3 py-2.5 text-brand-amber font-semibold">
+          <i class="fa-solid fa-phone"></i> Call: 074 150 0110
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden border-b border-white/10 py-12 sm:py-16 lg:py-24">
+    <!-- Subtle background glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-brand-orange/15 blur-[120px]"></div>
+    <div class="pointer-events-none absolute bottom-0 right-10 h-80 w-80 rounded-full bg-brand-gold/10 blur-[100px]"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <!-- Hero Text -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-4 py-1.5 text-xs font-medium text-brand-gold">
+            <i class="fa-solid fa-star text-brand-amber"></i>
+            <span>5.0 Stars (30+ Google Reviews) • Narammala</span>
+          </div>
+
+          <h1 class="font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            URBAN <span class="text-brand-amber">රස කතා</span>
+          </h1>
+          <p class="text-lg font-medium text-brand-gold/90">
+            by Sirimali Grand Meridian — Family Restaurant, Narammala
+          </p>
+          <p class="max-w-xl text-base leading-relaxed text-neutral-300">
+            Experience Authentic Sri Lankan Flavors, Sizzling Platters, Savory Snacks, Gourmet Burgers, and Fresh Beverages in a vibrant modern ambience.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#menu" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-orange to-brand-amber px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-orange/30 hover:brightness-110 active:scale-95 transition-all">
+              <i class="fa-solid fa-book-open"></i>
+              Explore Full Menu
+            </a>
+            <button onclick="openReservationModal()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white hover:border-brand-amber/60 hover:bg-white/10 active:scale-95 transition-all">
+              <i class="fa-regular fa-calendar-check text-brand-amber"></i>
+              Reserve a Table
+            </button>
+          </div>
+
+          <!-- Quick Info Badges -->
+          <div class="grid grid-cols-1 gap-3 pt-4 sm:flex sm:flex-wrap sm:gap-6 text-xs text-neutral-400">
+            <div class="flex items-center gap-2">
+              <i class="fa-regular fa-clock text-brand-amber text-sm"></i>
+              <span>Open Daily: 11:00 AM – 22:30 PM</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-brand-amber text-sm"></i>
+              <span>Negombo Rd, Narammala</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Photo Collage Showcase -->
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            <div class="space-y-3 sm:space-y-4">
+              <div class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"
+                  alt="Sizzling Mixed Grill Platter"
+                  onerror="this.src='https://placehold.co/600x400/181818/ff7e29?text=Sizzling+Platters'"
+                  class="h-44 sm:h-56 w-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+                  alt="Urban Special Chicken Burger"
+                  onerror="this.src='https://placehold.co/600x400/181818/ff7e29?text=Gourmet+Burgers'"
+                  class="h-36 sm:h-44 w-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
+            <div class="space-y-3 sm:space-y-4 pt-6 sm:pt-10">
+              <div class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80"
+                  alt="Vibrant Restaurant Interior"
+                  onerror="this.src='https://placehold.co/600x400/181818/ff7e29?text=Family+Dining'"
+                  class="h-40 sm:h-48 w-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80"
+                  alt="Fresh Mojitos and Beverages"
+                  onerror="this.src='https://placehold.co/600x400/181818/ff7e29?text=Fresh+Mojitos'"
+                  class="h-44 sm:h-52 w-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Highlights / Specials -->
+  <section id="specials" class="border-b border-white/10 bg-brand-card/50 py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-amber">Customer Favorites</span>
+          <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">Signature Specials</h2>
+        </div>
+        <a href="#menu" class="text-sm font-medium text-brand-amber hover:underline">View full menu &rarr;</a>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Special Card 1 -->
+        <div class="group overflow-hidden rounded-2xl border border-white/10 bg-brand-card hover:border-brand-amber/40 transition-all">
+          <div class="relative h-44 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Sizzling Mixed Grill" onerror="this.src='https://placehold.co/600x400/181818/ff7e29?text=Sizzling+Mixed+Grill'" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 rounded-lg bg-brand-orange px-2.5 py-1 text-[11px] font-bold text-white shadow">Sizzling</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold text-white">Sizzling Mixed Grill</h3>
+            <p class="mt-1 text-xs text-neutral-400">Served piping hot on a sizzling platter.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-brand-amber">LKR 3,900</span>
+              <button onclick="addToCart('Sizzling Mixed Grill', 3900, 'Sizzling Platters')" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-orange transition-colors">
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special Card 2 -->
+        <div class="group overflow-hidden rounded-2xl border border-white/10 bg-brand-card hover:border-brand-amber/40 transition-all">
+          <div class="relative h-44 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600&q=80" alt="Chicken Cheese Kottu" onerror="this.src='https://placehold.co/600x400/181818/ff7e29?text=Cheese+Kottu'" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 rounded-lg bg-brand-gold px-2.5 py-1 text-[11px] font-bold text-black shadow">Top Rated</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold text-white">Cheesy Double Delight Kottu (Chicken)</h3>
+            <p class="mt-1 text-xs text-neutral-400">Reviewer favorite for dinner!</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-brand-amber">LKR 1,750</span>
+              <button onclick="addToCart('Cheesy Double Delight Kottu (Chicken)', 1750, 'Kottu & Chicken')" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-orange transition-colors">
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special Card 3 -->
+        <div class="group overflow-hidden rounded-2xl border border-white/10 bg-brand-card hover:border-brand-amber/40 transition-all">
+          <div class="relative h-44 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Urban Special Chicken Burger" onerror="this.src='https://placehold.co/600x400/181818/ff7e29?text=Urban+Burger'" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 rounded-lg bg-brand-orange px-2.5 py-1 text-[11px] font-bold text-white shadow">Chef's Pick</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold text-white">Urban Special Chicken Burger</h3>
+            <p class="mt-1 text-xs text-neutral-400">Signature stacked burger with house sauce.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-brand-amber">LKR 1,600</span>
+              <button onclick="addToCart('Urban Special Chicken Burger', 1600, 'Burgers & Wraps')" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-orange transition-colors">
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special Card 4 -->
+        <div class="group overflow-hidden rounded-2xl border border-white/10 bg-brand-card hover:border-brand-amber/40 transition-all">
+          <div class="relative h-44 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=600&q=80" alt="Mixed Savory Platter" onerror="this.src='https://placehold.co/600x400/181818/ff7e29?text=Savory+Platter'" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white shadow">Sharing</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-semibold text-white">Mixed Savory Platter</h3>
+            <p class="mt-1 text-xs text-neutral-400">15 pcs: Patties, Rolls, Samosas & Mini Kievs.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-brand-amber">LKR 1,400</span>
+              <button onclick="addToCart('Mixed Savory Platter', 1400, 'Savory Snacks')" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-orange transition-colors">
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section id="story" class="border-b border-white/10 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <div class="relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+              alt="Sirimali Grand Meridian Ambience"
+              onerror="this.src='https://placehold.co/800x600/181818/ff7e29?text=Urban+Rasa+Katha'"
+              class="h-80 w-full object-cover sm:h-96"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/15 bg-black/60 p-4 backdrop-blur-md">
+              <p class="font-display text-lg font-bold text-brand-gold">Sirimali Grand Meridian</p>
+              <p class="text-xs text-neutral-300">Crafting memorable family dining experiences in Narammala.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-amber">Our Story</span>
+          <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Where Tradition Meets M
